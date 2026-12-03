@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nanu Insignia — More Than a Stay. A Feeling.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#efe5d6;--ink:#2a211a;--green:#1f2a24;--dark:#100e0c;--gold:#d9b98a;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;background:var(--cream);color:var(--ink);line-height:1.6}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;opacity:.75}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05}
+h2{font-size:clamp(34px,4.4vw,56px)}
+.link{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:4px;margin-top:28px}
+nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:28px 5vw;color:#f6ecdc;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+nav .logo{font-family:var(--serif);font-size:24px;letter-spacing:.25em}
+nav ul{display:flex;gap:34px;list-style:none}
+.btn{background:var(--cream);color:var(--ink);padding:12px 26px;border-radius:30px;font-size:10px;letter-spacing:.18em}
+.hero{position:relative;min-height:100vh;min-height:100svh;color:#f6ecdc;display:flex;align-items:center;justify-content:flex-end;padding:0 8vw;overflow:hidden}
+.hero>img{position:absolute;inset:0;filter:sepia(.25) saturate(1.1) brightness(.8);animation:hero-arrive 1.4s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,20,18,.05),rgba(23,20,18,.55))}
+.hero .txt{position:relative;z-index:2;max-width:480px}
+.hero h1{font-size:clamp(48px,7vw,92px);margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.s{font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.hero .txt>*{animation:rise-in .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .txt>*:nth-child(2){animation-delay:.12s}
+.hero .txt>*:nth-child(3){animation-delay:.24s}
+.hero .txt>*:nth-child(4){animation-delay:.36s}
+.rooms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:5vw;padding:90px 5vw;align-items:center}
+.rooms p.d{max-width:300px;margin-top:22px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card .im{aspect-ratio:4/5;overflow:hidden;background:#ddd2c2}
+.card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}.card:hover img{transform:scale(1.045)}
+.card h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-top:16px}
+.card span{font-size:12px;opacity:.7}
+.exp{display:grid;grid-template-columns:1fr 1fr;background:var(--green);color:#efe5d6}
+.exp .l{padding:80px 5vw;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.exp .im{aspect-ratio:4/3;overflow:hidden}
+.exp ol{list-style:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.exp li{padding:7px 0}.exp li b{font-weight:300;opacity:.5;margin-right:28px}
+.place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.2fr);gap:18px;padding:90px 5vw;align-items:stretch}
+.place .t{align-self:center}
+.place .big{height:min(42vw,560px);min-width:0;min-height:0;overflow:hidden}
+.place .col{display:grid;gap:18px;grid-template-rows:repeat(2,minmax(0,1fr));height:min(42vw,560px);min-height:0;overflow:hidden}
+.place .col img{min-height:0}
+.cta{position:relative;display:grid;grid-template-columns:1.3fr 1fr;background:var(--dark);color:#efe5d6;min-height:380px}
+.cta .im{position:absolute;inset:0;min-height:0;overflow:hidden;z-index:0}.cta .im::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 28%,rgba(16,14,12,.55) 54%,var(--dark) 82%),linear-gradient(0deg,var(--dark),transparent 28%,transparent 72%,var(--dark))}
+.cta .im img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cta:hover .im img{transform:scale(1.035)}
+.cta .t{grid-column:2;position:relative;z-index:2;padding:60px 5vw;display:flex;flex-direction:column;justify-content:center;gap:24px;font-size:13px}
+.cta>h2{position:absolute;left:5vw;top:50%;transform:translateY(-50%);z-index:2}
+.pill{border:1px solid #efe5d680;border-radius:30px;padding:12px 26px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;align-self:flex-start}
+footer{background:#100e0c;color:#efe5d6;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 5vw;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.cta>footer{position:absolute;inset:auto 0 0;z-index:3;background:transparent}
+footer .logo{font-family:var(--serif);font-size:22px;letter-spacing:.25em}
+footer ul{display:flex;gap:30px;list-style:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-arrive{from{transform:scale(1.04);opacity:.7}to{transform:scale(1);opacity:1}}
+@media(max-width:860px){nav ul{display:none}.rooms,.exp,.place,.cta{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.card .im{aspect-ratio:4/3}.exp .l{grid-template-columns:1fr}.exp .im{min-height:0;aspect-ratio:16/10}.cta .t{grid-column:1;padding-bottom:180px}.cta>h2{position:static;transform:none}.cta .im{min-height:0;aspect-ratio:16/9}.hero{height:68vh;height:68svh;min-height:0;justify-content:flex-start;padding:0 6vw}.place .col{grid-template-columns:1fr 1fr;grid-template-rows:none;height:auto;aspect-ratio:2/1}.place .big{height:auto;aspect-ratio:16/10}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}.rooms,.place{padding:68px 6vw}.exp .l{padding:64px 6vw}.place .col{gap:12px}.hero h1{font-size:clamp(46px,13vw,68px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<header class="hero" id="top">
+<img src="img/p10.jpg" alt="Swimming pool at Nanu Insignia">
+<nav><a class="logo" href="#top">NANU</a>
+<ul><li><a href="#rooms">Stay</a></li><li><a href="#experience">Experience</a></li><li><a href="#place">Spaces</a></li><li><a href="#book">Contact</a></li></ul>
+<a class="btn" href="#book">BOOK NOW</a></nav>
+<div class="txt"><p class="eyebrow">A boutique escape</p>
+<h1>More<br>Than a Stay.<br><em>A Feeling.</em></h1>
+<p class="s">Curated stays in extraordinary places.</p>
+<a class="link" href="#rooms">Discover Nanu Insignia →</a></div>
+</header>
+
+<section class="rooms" id="rooms">
+<div><p class="eyebrow">A closer look</p><h2 style="margin-top:18px">One Room.<br>Many Details.</h2>
+<p class="d">Discover the same thoughtfully designed room from a few different angles, with local character and modern comfort in every detail.</p>
+<a class="link" href="#book">Explore the room →</a></div>
+<div class="cards">
+<a class="card" href="#book"><div class="im"><img src="img/p4.jpg" alt="View of the room's carved wooden bed"></div><h3>The Bedroom</h3><span>A detail of the room</span></a>
+<a class="card" href="#book"><div class="im"><img src="img/p11.jpg" alt="View of the same room beside its window and chair"></div><h3>By the Window</h3><span>Another angle of the room</span></a>
+<a class="card" href="#book"><div class="im"><img src="img/p6.jpg" alt="View of the same room opening onto a balcony"></div><h3>The Balcony View</h3><span>A different perspective</span></a>
+</div></section>
+
+<section class="exp" id="experience">
+<div class="l"><div><p class="eyebrow" style="margin-bottom:18px">The experience</p><h2>Slow Living in Extraordinary Places.</h2></div>
+<div><ol><li><b>01</b>Poolside Lounging</li><li><b>02</b>Fully Equipped Kitchen</li><li><b>03</b>Garden Surroundings</li><li><b>04</b>Local Discovery</li></ol><a class="link" href="#place">Learn more →</a></div></div>
+<div class="im"><img src="img/p9.jpg" alt="Pool seen through flowering vines"></div>
+</section>
+
+<section class="place" id="place">
+<div class="t"><p class="eyebrow" style="margin-bottom:18px">A sense of place</p><h2>Where Nature, Comfort and Calm Meet.</h2><a class="link" href="#book">Explore →</a></div>
+<div class="big"><img src="img/p3.jpg" alt="Pool with lounge chairs"></div>
+<div class="col"><img src="img/p8.jpg" alt="Nanu Insignia entrance"><img src="img/p1.jpg" alt="Kitchen" style="object-position:center 30%"></div>
+</section>
+
+<section class="cta" id="book">
+<div class="im"><img src="img/p5.jpg" alt="Bedroom"></div>
+<h2>Begin<br>Somewhere<br>Beautiful.</h2>
+<div class="t"><p>Let the rhythm of a different place bring you back to what matters.</p><a class="pill" href="#">Book your stay →</a></div>
+<footer><span class="logo">NANU</span>
+<ul><li><a href="#rooms">Stay</a></li><li><a href="#experience">Experience</a></li><li><a href="#place">Spaces</a></li></ul>
+<span>A quieter way to travel.</span></footer>
+</section>
+<script>
+if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const revealItems=document.querySelectorAll(".rooms,.exp,.place,.cta,.card");
+  revealItems.forEach(item=>item.classList.add("reveal"));
+  const revealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12});
+  revealItems.forEach(item=>revealObserver.observe(item));
+}
+</script>
+</body></html>
